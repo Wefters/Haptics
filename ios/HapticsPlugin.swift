@@ -90,7 +90,7 @@ final class HapticsPlugin: WefterPlugin {
             reject(callback, code: "INVALID_DURATION", message: "duration must be greater than 0")
             return
         }
-        playPattern(timingsSeconds: [durationMs / 1000.0], amplitude: amplitude, repeats: false, callback: callback)
+        playPattern(timingsSeconds: [0, durationMs / 1000.0], amplitude: amplitude, repeats: false, callback: callback)
     }
 
     /// Stops any vibration in progress.
@@ -116,7 +116,7 @@ final class HapticsPlugin: WefterPlugin {
             var events: [CHHapticEvent] = []
             var time: Double = 0
             for (index, segment) in timingsSeconds.enumerated() {
-                if index % 2 == 0 {
+                if index % 2 == 1, segment > 0 {
                     let intensity = CHHapticEventParameter(parameterID: .hapticIntensity, value: amplitude)
                     let sharpness = CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.5)
                     events.append(CHHapticEvent(eventType: .hapticContinuous, parameters: [intensity, sharpness], relativeTime: time, duration: segment))
