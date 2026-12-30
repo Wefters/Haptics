@@ -1,10 +1,25 @@
 {
   "name": "haptics",
+  "manifestVersion": 1,
+  "wefter": ">=1.1 <2",
+  "platforms": [
+    "android",
+    "ios"
+  ],
   "permissions": {
-    "android": ["android.permission.VIBRATE"],
+    "android": [
+      "android.permission.VIBRATE"
+    ],
     "ios": {}
   },
-  "methods": ["isAvailable", "impact", "notification", "selection", "vibrate", "cancel"],
+  "methods": [
+    "isAvailable",
+    "impact",
+    "notification",
+    "selection",
+    "vibrate",
+    "cancel"
+  ],
   "hooks": [],
   "events": []
 }
